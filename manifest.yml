@@ -1,0 +1,14 @@
+---
+applications:
+- name: parla-middleware
+  memory: 512M
+  disk_quota: 1024M
+  buildpack: nodejs_buildpack
+  command: npm start
+  random-route: true
+  env:
+    API_SECRET_KEY: parla-secret-key-123
+    NODE_ENV: production
+  services:
+  - destination-service
+  - connectivity-service  # <--- YENİ EKLENEN SATIR (Dikkat: Tire ile başlar)
